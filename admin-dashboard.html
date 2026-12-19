@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Collect a member's goals and training details for a FitSync workout plan." />
+    <meta name="theme-color" content="#f5f5f1" />
+    <title>Member Onboarding — FitSync Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./admin.css" />
+    <script src="./admin-dashboard.js?v=member-onboarding" defer></script>
+  </head>
+  <body class="admin-body admin-onboarding-body">
+    <main class="admin-shell admin-dashboard-shell">
+      <header class="admin-header">
+        <a class="admin-brand" href="./index.html">
+          <img src="./assets/fitsync-logo.png" alt="" width="45" height="48" />
+          <span>FitSync</span>
+        </a>
+        <button id="admin-logout" class="admin-home-link admin-logout" type="button">Sign out</button>
+      </header>
+
+      <section class="admin-card admin-onboarding-card" aria-labelledby="onboarding-title">
+        <p class="admin-eyebrow">FITSYNC / ADMIN PANEL</p>
+        <h1 id="onboarding-title">Member workout profile</h1>
+        <p class="admin-description">Share these details so FitSync can prepare a more personal workout plan.</p>
+
+        <form id="onboarding-form" class="onboarding-form">
+          <fieldset class="onboarding-section">
+            <legend>1. Primary goal</legend>
+            <label class="onboarding-field" for="primary-goal">
+              What is the member's main goal?
+              <select id="primary-goal" name="primary_goal" required>
+                <option value="" selected disabled>Choose a goal</option>
+                <option value="fat_loss">Fat loss</option>
+                <option value="muscle_gain">Muscle gain (hypertrophy)</option>
+                <option value="strength">Strength</option>
+                <option value="endurance">Endurance</option>
+                <option value="general_fitness">General fitness</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <fieldset class="onboarding-section">
+            <legend>2. Experience level</legend>
+            <label class="onboarding-field" for="experience-level">
+              Current training experience
+              <select id="experience-level" name="experience_level" required>
+                <option value="" selected disabled>Choose a level</option>
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <fieldset class="onboarding-section">
+            <legend>3. Weekly availability</legend>
+            <div class="onboarding-field-grid">
+              <label class="onboarding-field" for="training-days">
+                Days per week
+                <input id="training-days" name="training_days" type="number" min="1" max="7" step="1" required />
+              </label>
+              <label class="onboarding-field" for="session-minutes">
+                Minutes per session
+                <input id="session-minutes" name="minutes_per_session" type="number" min="10" max="240" step="5" required />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="onboarding-section">
+            <legend>4. Workout location and equipment</legend>
+            <label class="onboarding-field" for="workout-location">
+              Where will the member train?
+              <select id="workout-location" name="workout_location" required>
+                <option value="" selected disabled>Choose equipment access</option>
+                <option value="commercial_gym">Commercial gym — machines and free weights</option>
+                <option value="home_dumbbells">Home — dumbbells</option>
+                <option value="bodyweight_only">Bodyweight only</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <fieldset class="onboarding-section">
+            <legend>5. Injuries or limitations</legend>
+            <label class="onboarding-field" for="injuries-limitations">
+              Note joint pain, back issues, mobility limits, or enter “None”
+              <textarea id="injuries-limitations" name="injuries_limitations" maxlength="2000" rows="4" required></textarea>
+            </label>
+          </fieldset>
+
+          <fieldset class="onboarding-section">
+            <legend>6. Basic biometrics</legend>
+            <div class="onboarding-field-grid">
+              <label class="onboarding-field" for="member-age">
+                Age (13+)
+                <input id="member-age" name="age" type="number" min="13" max="120" step="1" required />
+              </label>
+              <label class="onboarding-field" for="biological-sex">
+                Biological sex
+                <select id="biological-sex" name="biological_sex" required>
+                  <option value="" selected disabled>Choose an option</option>
+                  <option value="female">Female</option>
+                  <option value="male">Male</option>
+                  <option value="intersex">Intersex</option>
+                  <option value="prefer_not_to_say">Prefer not to say</option>
+                </select>
+              </label>
+              <label class="onboarding-field" for="height-cm">
+                Height (cm)
+                <input id="height-cm" name="height_cm" type="number" min="50" max="250" step="0.1" required />
+              </label>
+              <label class="onboarding-field" for="weight-kg">
+                Weight (kg)
+                <input id="weight-kg" name="weight_kg" type="number" min="20" max="400" step="0.1" required />
+              </label>
+            </div>
+          </fieldset>
+
+          <label class="onboarding-consent">
+            <input name="consent" type="checkbox" required />
+            <span>I have the member's consent to store these details for workout planning. For members under 18, I have parent or guardian consent.</span>
+          </label>
+
+          <p class="onboarding-privacy-note">
+            Profiles are saved on this computer for the local FitSync prototype. This form is for fitness planning, not medical diagnosis.
+          </p>
+          <button class="admin-submit onboarding-submit" type="submit">Recommend best Exercise</button>
+          <p id="admin-dashboard-status" class="admin-status onboarding-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

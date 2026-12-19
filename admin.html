@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Sign in to the FitSync admin panel." />
+    <meta name="theme-color" content="#f5f5f1" />
+    <title>Admin Sign In — FitSync</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./admin.css" />
+    <script src="./admin-login.js" defer></script>
+  </head>
+  <body class="admin-body">
+    <main class="admin-shell">
+      <header class="admin-header">
+        <a class="admin-brand" href="./index.html">
+          <img src="./assets/fitsync-logo.png" alt="" width="45" height="48" />
+          <span>FitSync</span>
+        </a>
+        <a class="admin-home-link" href="./index.html">Back to home</a>
+      </header>
+
+      <section class="admin-card" aria-labelledby="admin-title">
+        <p class="admin-eyebrow">FITSYNC / ADMIN</p>
+        <h1 id="admin-title">Admin sign in</h1>
+        <p class="admin-description">Sign in to open the FitSync admin panel.</p>
+
+        <form id="admin-login-form" class="admin-form">
+          <label for="admin-email">Email address</label>
+          <input
+            id="admin-email"
+            name="email"
+            type="email"
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
+            required
+          />
+
+          <label for="admin-password">Password</label>
+          <input
+            id="admin-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+
+          <button class="admin-submit" type="submit">Sign in</button>
+          <p id="admin-login-status" class="admin-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

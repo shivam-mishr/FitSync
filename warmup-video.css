@@ -1,0 +1,45 @@
+.warmup-player {
+  width: min(820px, 100%);
+  margin: 0 auto;
+}
+
+.warmup-video-description {
+  margin: 8px 0 0;
+  color: #737a74;
+  font-size: 13px;
+}
+
+.warmup-video-stage {
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 17px;
+  background: #151815;
+}
+
+.warmup-video-stage video {
+  max-width: 100%;
+  max-height: min(68vh, 700px);
+  display: block;
+  object-fit: contain;
+}
+
+.warmup-video-status {
+  min-height: 18px;
+  margin: 12px 2px 0;
+  color: #737a74;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .warmup-video-stage {
+    min-height: 240px;
+    border-radius: 13px;
+  }
+
+  .warmup-video-stage video {
+    max-height: 65vh;
+  }
+}

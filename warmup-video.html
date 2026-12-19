@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Watch a FitSync workout exercise video." />
+    <meta name="theme-color" content="#f5f5f1" />
+    <title>Exercise Video — FitSync</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./workout.css" />
+    <link rel="stylesheet" href="./warmup-video.css" />
+    <script src="./workout-timer.js" defer></script>
+    <script src="./warmup-video.js?v=exercise-menu-v2" defer></script>
+  </head>
+  <body class="workout-body" data-workout-page="exercise">
+    <main class="workout-page">
+      <header class="workout-header">
+        <a id="exercise-back-link" class="workout-home" href="./workout.html" aria-label="Back to workout">
+          <span aria-hidden="true">←</span> <span id="exercise-back-label">Workout</span>
+        </a>
+        <a class="workout-brand" href="./index.html">FitSync</a>
+        <a class="workout-logo" href="./index.html" aria-label="FitSync home">
+          <img src="./assets/fitsync-logo.png" alt="" width="65" height="70" />
+        </a>
+      </header>
+
+      <div class="workout-main">
+        <aside class="workout-timer" aria-label="30-minute workout countdown">
+          <span class="workout-timer-label">TIME LEFT</span>
+          <time id="workout-countdown" datetime="PT30M">30:00</time>
+          <p id="workout-timer-status">Continues across workout pages.</p>
+        </aside>
+
+        <section class="workout-intro" aria-labelledby="exercise-video-title">
+          <p id="exercise-video-category" class="workout-eyebrow">FITSYNC / WARM-UP</p>
+          <h1 id="exercise-video-title">Exercise Video</h1>
+          <p id="warmup-video-description" class="warmup-video-description">
+            Follow the movement at a comfortable pace.
+          </p>
+        </section>
+
+        <section class="warmup-player" aria-label="Exercise video player">
+          <div class="warmup-video-stage">
+            <video id="exercise-video" controls autoplay muted loop playsinline preload="metadata">
+              Your browser does not support this video player.
+            </video>
+          </div>
+          <p id="exercise-video-status" class="warmup-video-status" role="status" aria-live="polite">
+            Loading exercise video...
+          </p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

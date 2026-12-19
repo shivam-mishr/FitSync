@@ -1,0 +1,88 @@
+.back-workout {
+  width: min(860px, 100%);
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 25px);
+  border: 1px solid #e5e9e1;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 16px 42px rgba(31, 43, 30, 0.06);
+}
+
+.back-workout-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 16px;
+}
+
+.back-workout-label,
+.back-timer-label {
+  margin: 0;
+  color: #798d5e;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+
+.back-workout-hint {
+  margin: 5px 0 0;
+  color: #737a74;
+  font-size: 12px;
+}
+
+.back-timer-wrap {
+  flex: 0 0 auto;
+  text-align: right;
+}
+
+.back-timer {
+  display: block;
+  margin-top: 1px;
+  color: #1d211e;
+  font: 800 36px/1.1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+
+.back-video {
+  width: 100%;
+  max-height: min(66vh, 680px);
+  display: block;
+  border-radius: 13px;
+  background: #141815;
+  object-fit: contain;
+}
+
+.back-status {
+  min-height: 18px;
+  margin: 12px 2px 0;
+  color: #737a74;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .back-workout {
+    padding: 14px;
+    border-radius: 15px;
+  }
+
+  .back-workout-bar {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .back-workout-hint {
+    max-width: 185px;
+    line-height: 1.5;
+  }
+
+  .back-timer {
+    font-size: 31px;
+  }
+
+  .back-video {
+    max-height: 58vh;
+    border-radius: 10px;
+  }
+}

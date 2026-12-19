@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Follow the FitSync back exercise video for a one-minute training set." />
+    <meta name="theme-color" content="#f5f5f1" />
+    <title>Back Exercise — FitSync</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./exercises.css" />
+    <link rel="stylesheet" href="./back-exercise.css" />
+    <script src="./back-exercise.js" defer></script>
+  </head>
+  <body class="exercise-body">
+    <main class="exercise-page back-exercise-page">
+      <header class="exercise-header">
+        <a class="exercise-back" href="./exercises.html" aria-label="Back to exercise categories">
+          <span aria-hidden="true">←</span> Exercises
+        </a>
+        <a class="exercise-brand" href="./index.html">FitSync</a>
+        <a class="exercise-logo" href="./index.html" aria-label="FitSync home">
+          <img src="./assets/fitsync-logo.png" alt="" width="65" height="70" />
+        </a>
+      </header>
+
+      <section class="exercise-intro" aria-labelledby="back-title">
+        <p class="exercise-eyebrow">YOUR MOVEMENT LIBRARY / BACK</p>
+        <h1 id="back-title">Back Exercise</h1>
+        <p class="exercise-subtitle">Follow along with the video for a one-minute set.</p>
+      </section>
+
+      <section class="back-workout" aria-label="One-minute back exercise video">
+        <div class="back-workout-bar">
+          <div>
+            <p class="back-workout-label">ONE-MINUTE SET</p>
+            <p class="back-workout-hint">The timer runs while the video is playing.</p>
+          </div>
+          <div class="back-timer-wrap">
+            <span class="back-timer-label">TIME LEFT</span>
+            <time id="back-timer" class="back-timer" datetime="PT1M" aria-live="off">01:00</time>
+          </div>
+        </div>
+
+        <video id="back-video" class="back-video" controls muted playsinline loop preload="metadata">
+          <source src="./Back%201.mp4" type="video/mp4" />
+          Your browser does not support this video. You can
+          <a href="./Back%201.mp4">open the Back 1 video file</a> directly.
+        </video>
+        <p id="back-status" class="back-status" role="status" aria-live="polite">
+          Starting the video. Press play if it does not begin automatically.
+        </p>
+      </section>
+
+      <p class="exercise-safety">Stop if you feel pain, and use a weight you can control safely.</p>
+    </main>
+  </body>
+</html>

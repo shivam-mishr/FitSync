@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Start a FitSync workout with warm-up movements followed by cardio options."
+    />
+    <meta name="theme-color" content="#f5f5f1" />
+    <title>30-Minute Workout — FitSync</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./workout.css" />
+    <script src="./workout-timer.js" defer></script>
+  </head>
+  <body class="workout-body" data-workout-page="workout">
+    <main class="workout-page">
+      <header class="workout-header">
+        <a class="workout-home" href="./index.html" aria-label="Back to FitSync home">
+          <span aria-hidden="true">←</span> Home
+        </a>
+        <a class="workout-brand" href="./index.html">FitSync</a>
+        <a class="workout-logo" href="./index.html" aria-label="FitSync home">
+          <img src="./assets/fitsync-logo.png" alt="" width="65" height="70" />
+        </a>
+      </header>
+
+      <section class="workout-intro" aria-labelledby="workout-title">
+        <p class="workout-eyebrow">FITSYNC / YOUR SESSION</p>
+        <h1 id="workout-title">Your 30-Minute Workout</h1>
+      </section>
+
+      <div class="workout-main">
+        <div class="workout-flow">
+          <section class="workout-step warmup-step" aria-labelledby="warmup-title">
+            <h2 id="warmup-title">Warm Up</h2>
+            <ol>
+              <li><a class="workout-exercise" href="./warmup-video.html?move=arms-circle">arms circle</a></li>
+              <li><a class="workout-exercise" href="./warmup-video.html?move=toe-touches">TOE touches</a></li>
+              <li><a class="workout-exercise" href="./warmup-video.html?move=hip-circles">HIP circles</a></li>
+              <li><a class="workout-exercise" href="./warmup-video.html?move=neck-rolls">Neck Rolls</a></li>
+            </ol>
+          </section>
+
+          <div class="workout-flow-arrow" aria-hidden="true">
+            <svg viewBox="0 0 32 64" focusable="false">
+              <path d="M16 2v54m-11-12 11 12 11-12" />
+            </svg>
+          </div>
+
+          <section class="workout-step cardio-step" aria-labelledby="cardio-title">
+            <h2 id="cardio-title">Cardio</h2>
+            <ol>
+              <li><a class="workout-exercise" href="./warmup-video.html?move=indoor-cycling">Indoor Cycling</a></li>
+              <li><a class="workout-exercise" href="./warmup-video.html?move=cross-trainer">Cross-Trainer</a></li>
+              <li><a class="workout-exercise" href="./warmup-video.html?move=treadmill">Treadmill</a></li>
+            </ol>
+          </section>
+        </div>
+
+        <aside class="workout-timer" aria-label="30-minute workout countdown">
+          <span class="workout-timer-label">TIME LEFT</span>
+          <time id="workout-countdown" datetime="PT30M">30:00</time>
+          <p id="workout-timer-status">Continues across workout pages.</p>
+        </aside>
+      </div>
+
+      <p class="workout-note">Choose a comfortable pace and take breaks whenever you need them.</p>
+    </main>
+  </body>
+</html>

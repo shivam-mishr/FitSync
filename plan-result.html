@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Plan - FitSync</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      body { background: #f5f5f1; }
+      .result-page { min-height: 100vh; padding: 28px clamp(18px, 5vw, 70px) 40px; }
+      .result-header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; max-width: 1180px; margin: 0 auto 18px; }
+      .result-back { justify-self: start; color: #1d211e; text-decoration: none; font-weight: 700; }
+      .result-brand { font: 700 38px/1 "Caveat", cursive; }
+      .result-logo { justify-self: end; width: 58px; height: 58px; }
+      .result-logo img { width: 100%; height: 100%; object-fit: contain; }
+      .result-shell { max-width: 1180px; margin: auto; border: 1.5px solid #20231f; border-radius: 20px; background: rgba(255,255,255,.94); padding: clamp(20px, 4vw, 42px); }
+      .result-shell h1 { margin: 0 0 24px; text-align: center; }
+      .plan-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+      .summary-card { border: 1px solid #dce3d7; border-radius: 12px; background: #fafbf8; padding: 14px; }
+      .summary-card strong { display: block; margin-top: 3px; font-size: 20px; }
+      .bmi-graph { margin: 0 0 18px; border: 1px solid #dce3d7; border-radius: 16px; background: #fafbf8; padding: 18px 20px 16px; }
+      .bmi-graph-header { display: flex; justify-content: space-between; margin-bottom: 14px; }
+      .bmi-graph-header h2 { margin: 0; font-size: 16px; }
+      .bmi-graph-header span { color: #697169; font-size: 12px; }
+      .bmi-circle-layout { display: grid; grid-template-columns: 180px 1fr; align-items: center; gap: 24px; }
+      .bmi-ring { width: 180px; aspect-ratio: 1; position: relative; display: grid; place-items: center; border-radius: 50%; background: conic-gradient(#7eb8ff 0 23.2%, #70c96a 23.2% 46.4%, #f2c84b 46.4% 64.3%, #f07a67 64.3% 100%); }
+      .bmi-ring::before { content: ""; width: 128px; aspect-ratio: 1; position: absolute; border-radius: 50%; background: #fafbf8; box-shadow: inset 0 0 0 1px #e1e6dd; }
+      .bmi-ring-content { position: relative; z-index: 1; text-align: center; }
+      .bmi-ring-content strong { display: block; font-size: 36px; line-height: 1; }
+      .bmi-ring-content span { display: block; margin-top: 7px; color: #697169; font-size: 11px; font-weight: 800; text-transform: uppercase; }
+      .bmi-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .bmi-legend-item { display: grid; grid-template-columns: 10px 1fr; gap: 8px; color: #697169; font-size: 11px; }
+      .bmi-legend-item i { width: 10px; height: 10px; border-radius: 50%; }
+      .bmi-legend-item strong { display: block; color: #1d211e; font-size: 12px; }
+      .bmi-note { color: #697169; line-height: 1.5; }
+      .schedule { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .schedule-card { border: 1px solid #dce3d7; border-radius: 12px; padding: 16px; }
+      .schedule-card h3 { margin: 0 0 8px; }
+      .schedule-card ul { margin: 0; padding-left: 18px; }
+      .schedule-card li { margin: 5px 0; }
+      @media (max-width: 760px) {
+        .plan-summary, .schedule { grid-template-columns: 1fr; }
+        .bmi-circle-layout { grid-template-columns: 150px 1fr; }
+        .bmi-ring { width: 150px; }
+        .bmi-ring::before { width: 106px; }
+      }
+      @media (max-width: 480px) {
+        .bmi-circle-layout { grid-template-columns: 1fr; justify-items: center; }
+        .bmi-legend { width: 100%; }
+        .result-header { grid-template-columns: 1fr auto; }
+        .result-logo { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="result-page">
+      <header class="result-header">
+        <a class="result-back" href="./plan.html">← Edit Details</a>
+        <div class="result-brand">FitSync</div>
+        <a class="result-logo" href="./index.html"><img src="./assets/fitsync-logo.png" alt="FitSync" /></a>
+      </header>
+      <section class="result-shell">
+        <h1>Your Personalized Plan</h1>
+        <div id="generated-plan"></div>
+      </section>
+    </main>
+    <script src="./plan-result.js?v=next-page" defer></script>
+  </body>
+</html>
